@@ -2,7 +2,7 @@
 #
 #   jobs:
 #     check:
-#       uses: LeeStratman/standards/.github/workflows/check.yml@v1
+#       uses: LeeStratman/code-standards/.github/workflows/check.yml@v1
 #
 # The Node version comes from the project's .nvmrc. Override the commands
 # with `with:` when a project names its scripts differently.

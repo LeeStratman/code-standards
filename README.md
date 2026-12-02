@@ -1,6 +1,7 @@
-# standards
+# code-standards
 
-The rules every project is held to, in one place:
+Shared ESLint config and reusable CI for TypeScript, React and Next.js projects:
+the rules every project is held to, in one place.
 
 - **`@leestratman/eslint-config`**: shared ESLint flat config (`base`, `react`, `next`).
 - **`.github/workflows/check.yml`**: reusable CI that runs lint, type check,
@@ -25,7 +26,7 @@ export default [...react, { ignores: ['dist/**'] }]
 on: { push: { branches: [main] }, pull_request: {} }
 jobs:
   check:
-    uses: LeeStratman/standards/.github/workflows/check.yml@v1
+    uses: LeeStratman/code-standards/.github/workflows/check.yml@v1
 ```
 
 The project needs a `.nvmrc` (CI reads the Node version from it) and a

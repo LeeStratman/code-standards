@@ -1,7 +1,7 @@
 {
   "name": "@leestratman/eslint-config",
   "version": "0.1.0",
-  "description": "Shared ESLint flat config: the rules every project is held to.",
+  "description": "Strict, shared ESLint flat config for TypeScript, React and Next.js: no cycles, no any, no swallowed errors, size budgets.",
   "type": "module",
   "license": "MIT",
   "exports": {
@@ -12,7 +12,8 @@
   "files": [
     "base.js",
     "react.js",
-    "next.js"
+    "next.js",
+    "LICENSE"
   ],
   "peerDependencies": {
     "eslint": "^9.24.0",
@@ -32,5 +33,21 @@
   "devDependencies": {
     "eslint": "^9.39.0",
     "typescript": "^5.9.0"
-  }
+  },
+  "author": "Lee Stratman",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeeStratman/code-standards.git",
+    "directory": "packages/eslint-config"
+  },
+  "homepage": "https://github.com/LeeStratman/code-standards#readme",
+  "keywords": [
+    "eslint",
+    "eslintconfig",
+    "eslint-config",
+    "typescript",
+    "react",
+    "nextjs",
+    "flat-config"
+  ]
 }
