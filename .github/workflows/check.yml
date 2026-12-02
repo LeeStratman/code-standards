@@ -1,0 +1,76 @@
+# Reusable checks for every project. Call it from a project's CI:
+#
+#   jobs:
+#     check:
+#       uses: LeeStratman/standards/.github/workflows/check.yml@v1
+#
+# The Node version comes from the project's .nvmrc. Override the commands
+# with `with:` when a project names its scripts differently.
+name: check
+
+on:
+  workflow_call:
+    inputs:
+      lint-command:
+        type: string
+        default: pnpm lint
+      typecheck-command:
+        type: string
+        default: pnpm exec tsc --noEmit
+      test-command:
+        description: Leave empty to skip tests.
+        type: string
+        default: pnpm test
+      audit-level:
+        description: Fail on production advisories at or above this level (low, moderate, high, critical).
+        type: string
+        default: high
+      gitleaks-version:
+        type: string
+        default: 8.30.1
+
+permissions:
+  contents: read
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: ${{ inputs.lint-command }}
+      - name: Type check
+        run: ${{ inputs.typecheck-command }}
+      - name: Test
+        if: inputs.test-command != ''
+        run: ${{ inputs.test-command }}
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${{ inputs.gitleaks-version }}/gitleaks_${{ inputs.gitleaks-version }}_linux_x64.tar.gz" \
+            | tar -xz -C /usr/local/bin gitleaks
+      - name: Scan history for secrets
+        run: gitleaks git --redact --verbose .
+
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Audit production dependencies
+        run: pnpm audit --prod --audit-level=${{ inputs.audit-level }}
