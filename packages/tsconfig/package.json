@@ -1,6 +1,6 @@
 {
   "name": "@leestratman/tsconfig",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared strict tsconfig bases for TypeScript, Next.js and Vite projects.",
   "license": "MIT",
   "exports": {

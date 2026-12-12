@@ -1,6 +1,6 @@
 {
   "name": "@leestratman/standards",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Keep TypeScript, React and Next.js projects on the shared standard: init, sync and drift check.",
   "type": "module",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@leestratman/eslint-config",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Strict, shared ESLint flat config for TypeScript, React and Next.js: no cycles, no any, no swallowed errors, size budgets.",
   "type": "module",
   "license": "MIT",
