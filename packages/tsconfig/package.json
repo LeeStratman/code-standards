@@ -1,0 +1,31 @@
+{
+  "name": "@leestratman/tsconfig",
+  "version": "0.1.0",
+  "description": "Shared strict tsconfig bases for TypeScript, Next.js and Vite projects.",
+  "license": "MIT",
+  "exports": {
+    "./base.json": "./base.json",
+    "./next.json": "./next.json",
+    "./vite.json": "./vite.json"
+  },
+  "files": [
+    "base.json",
+    "next.json",
+    "vite.json",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "typescript": ">=5.0.0"
+  },
+  "author": "Lee Stratman",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeeStratman/code-standards.git",
+    "directory": "packages/tsconfig"
+  },
+  "homepage": "https://github.com/LeeStratman/code-standards#readme",
+  "keywords": [
+    "tsconfig",
+    "typescript"
+  ]
+}

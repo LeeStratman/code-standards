@@ -2,10 +2,14 @@
 #
 #   jobs:
 #     check:
-#       uses: LeeStratman/code-standards/.github/workflows/check.yml@v1
+#       uses: LeeStratman/code-standards/.github/workflows/check.yml@v2
 #
 # The Node version comes from the project's .nvmrc. Override the commands
 # with `with:` when a project names its scripts differently.
+#
+# v2 adds the standards drift check (`standards check`), which needs a
+# standards.json: run `pnpm exec standards init` first, or pass
+# `standards-check-command: ''` to skip it.
 name: check
 
 on:
@@ -28,6 +32,10 @@ on:
       gitleaks-version:
         type: string
         default: 8.30.1
+      standards-check-command:
+        description: Leave empty to skip (projects not yet on a manifest).
+        type: string
+        default: pnpm exec standards check
 
 permissions:
   contents: read
@@ -43,6 +51,9 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Standards drift check
+        if: inputs.standards-check-command != ''
+        run: ${{ inputs.standards-check-command }}
       - name: Lint
         run: ${{ inputs.lint-command }}
       - name: Type check

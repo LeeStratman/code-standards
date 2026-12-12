@@ -1,0 +1,28 @@
+{
+  "name": "@leestratman/prettier-config",
+  "version": "0.1.0",
+  "description": "Shared Prettier config for TypeScript, React and Next.js projects.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "prettier": "^3.0.0"
+  },
+  "author": "Lee Stratman",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeeStratman/code-standards.git",
+    "directory": "packages/prettier-config"
+  },
+  "homepage": "https://github.com/LeeStratman/code-standards#readme",
+  "keywords": [
+    "prettier",
+    "prettier-config"
+  ]
+}

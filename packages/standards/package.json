@@ -1,0 +1,44 @@
+{
+  "name": "@leestratman/standards",
+  "version": "0.1.0",
+  "description": "Keep TypeScript, React and Next.js projects on the shared standard: init, sync and drift check.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "standards": "./bin/standards.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "managed",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  },
+  "author": "Lee Stratman",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeeStratman/code-standards.git",
+    "directory": "packages/standards"
+  },
+  "homepage": "https://github.com/LeeStratman/code-standards#readme",
+  "keywords": [
+    "standards",
+    "eslint",
+    "prettier",
+    "tsconfig",
+    "lattice"
+  ]
+}

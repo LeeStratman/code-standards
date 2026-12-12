@@ -1,0 +1,32 @@
+# Keeps changes traceable to tracked work.
+#
+# Looks for a ticket key in the commit subject or body: two or more capitals,
+# a hyphen, then digits (FS-12, PROJ-123). GitHub's #123 never matches.
+#
+# Until a project key exists this only reminds, so a repo with no tracker is
+# never blocked. Create .ticket-prefix holding your key (e.g. FS) to make it a
+# hard requirement.
+
+msg_file="$1"
+msg=$(grep -v '^#' "$msg_file" | tr '\n' ' ')
+
+# Never block a merge commit.
+case "$msg" in
+  "Merge "*) exit 0 ;;
+esac
+
+key='(^|[^A-Za-z0-9_])[A-Z][A-Z0-9]+-[0-9]+([^A-Za-z0-9_]|$)'
+if printf '%s' "$msg" | grep -qE "$key"; then
+  exit 0
+fi
+
+if [ -f .ticket-prefix ]; then
+  prefix=$(tr -d '[:space:]' < .ticket-prefix)
+  echo "commit-msg: no ticket key found." >&2
+  echo "  Add one to the subject, or as a trailer:  Refs: ${prefix}-123" >&2
+  exit 1
+fi
+
+echo "commit-msg: no ticket key (e.g. FS-123) -- not required yet." >&2
+echo "  Create .ticket-prefix with your project key to enforce this." >&2
+exit 0
