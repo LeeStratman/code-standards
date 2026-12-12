@@ -1,0 +1,13 @@
+# Reviewability: warn (never block) when a commit is over 400 changed lines,
+# lockfiles excluded. A large commit is sometimes the right call, e.g. a
+# characterization-test suite pinned in one go before a refactor.
+staged=$(git diff --cached --numstat -- . ':(exclude)pnpm-lock.yaml' \
+  | awk '{a+=$1; d+=$2} END {print a+d+0}')
+if [ "${staged:-0}" -gt 400 ]; then
+  echo "pre-commit: $staged changed lines staged (over 400)." >&2
+  echo "  Consider splitting this commit; committing anyway." >&2
+fi
+
+# Lint and format only the staged files: fast feedback. Type-checking, tests
+# and the full lint run in CI (code-standards' check.yml).
+pnpm exec lint-staged
